@@ -1,26 +1,29 @@
 use crate::{
     special_tokens::SpecialTokens,
-    types::{Token, Vocabulary},
+    types::{Token, TokenIds, Vocabulary},
 };
-use std::collections::HashMap;
 
 #[derive(Debug, Clone)]
 pub struct BpeVocabulary {
-    token_ids_mapping: HashMap<Token, usize>,
+    token_ids_mapping: TokenIds,
     special_tokens: SpecialTokens,
 }
 
 impl BpeVocabulary {
     pub fn new(vocabulary: &Vocabulary, special_tokens: &SpecialTokens) -> Self {
-        let token_ids_mapping: HashMap<Token, usize> = vocabulary
+        let token_ids_mapping: TokenIds = vocabulary
             .iter()
             .enumerate()
             .map(|(index, value)| (value.to_owned(), index))
-            .collect::<HashMap<Vec<u8>, usize>>();
+            .collect::<TokenIds>();
         Self {
             token_ids_mapping,
             special_tokens: special_tokens.to_owned(),
         }
+    }
+
+    pub fn get_token_ids(&self) -> &TokenIds {
+        &self.token_ids_mapping
     }
 
     pub fn get_id_by_token(&self, value: &Token) -> usize {

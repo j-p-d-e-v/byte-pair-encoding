@@ -5,9 +5,9 @@ use crate::{
 };
 
 #[derive(Debug, Clone)]
-pub struct ByteBpeRuntimeEncoding {}
+pub struct BpeRuntime {}
 
-impl ByteBpeRuntimeEncoding {
+impl BpeRuntime {
     pub fn run(input: &str, trained_data: &BpeTrainingResult) -> Result<Tokens, String> {
         let mut rt_corpus = input
             .as_bytes()
@@ -58,7 +58,7 @@ pub mod case {
         let trained_data = bpe_training.run(17).expect("expecting trained data");
         let input = "pae, play player best";
         let runtime_result =
-            ByteBpeRuntimeEncoding::run(input, &trained_data).expect("expecting runtime tokens");
+            BpeRuntime::run(input, &trained_data).expect("expecting runtime tokens");
         let vocabulary = BpeVocabulary::new(&trained_data.vocabulary, &trained_data.special_tokens);
 
         let token_ids = runtime_result
